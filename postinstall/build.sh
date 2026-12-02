@@ -835,7 +835,43 @@ stage_usbkeeper() {   # USBDiskKeeper: the USB disk OpenCore starts from stays a
   say "USBDiskKeeper $(sha "$OUT/USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper")"
 }
 
-ALL="rm nvrm nvrmfb nvaccel nvrmagdc nmhda plugin translator nvk dlss nvenc latsof nitrosense smcnvidiagpu lilu whateverxe hybridpm hybridcores applealc idisphda mtkwlan mtkbt btleadv usbkeeper"
+stage_s0ixstandby() {   # S0ixStandby of labrouss (BSD-3-Clause): Deep Idle standby calls and Alder/Raptor Lake defaults.
+  # Commands from its Makefile, with the MacKernelSDK above and the commit time as SOURCE_DATE_EPOCH so every build gives the same binary
+  local W=$OBJ/s0ixstandby/src O=$OBJ/s0ixstandby/out NAME=S0ixStandby BID=com.labrouss.S0ixStandby VER RES KMODCXX CCKEXT ARCH COMMON OBJS=() c K
+  export_tree "$SRC/S0ixStandby" "$W"; rm -rf "$O"; mkdir -p "$O"
+  local SOURCE_DATE_EPOCH; SOURCE_DATE_EPOCH=$(git -C "$SRC/S0ixStandby" log -1 --format=%ct HEAD); export SOURCE_DATE_EPOCH
+  VER=$(cat "$W/VERSION")
+  RES=$("$CC" -print-resource-dir)
+  KMODCXX=$SDKROOT/usr/lib/libkmodc++.a; CCKEXT=$RES/lib/darwin/libclang_rt.cc_kext.a
+  [ -r "$KMODCXX" ] && [ -r "$CCKEXT" ] || die "S0ixStandby: missing $KMODCXX or $CCKEXT"
+  ARCH=(-arch x86_64 -mmacosx-version-min=10.13)
+  COMMON=("${ARCH[@]}" -mkernel -nostdinc -fno-builtin -fno-common -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT
+    -I"$MKSDK/Headers" -Wall -Wextra -Wno-unused-parameter -Os -ffile-prefix-map="$W"=.)
+  : > "$LOGS/s0ixstandby.log"
+  (
+    cd "$O"
+    for c in S0ixStandby S0ixGPU S0ixPci; do
+      [ -f "$W/S0ixStandby/$c.cpp" ] || continue
+      "$CXX" "${COMMON[@]}" -std=gnu++17 -fapple-kext -fno-rtti -fno-exceptions -c "$W/S0ixStandby/$c.cpp" -o "$c.o" >> "$LOGS/s0ixstandby.log" 2>&1 \
+        || { tail -20 "$LOGS/s0ixstandby.log"; die "S0ixStandby: $c.cpp"; }
+      OBJS+=("$c.o")
+    done
+    "$CC" "${COMMON[@]}" -std=gnu11 -DKEXT_BUNDLE_ID=$BID -DKEXT_VERSION="\"$VER\"" -c "$W/S0ixStandby/kmod_info.c" -o kmod_info.o >> "$LOGS/s0ixstandby.log" 2>&1 \
+      || { tail -20 "$LOGS/s0ixstandby.log"; die "S0ixStandby: kmod_info.c"; }
+    K=$NAME.kext; mkdir -p "$K/Contents/MacOS"
+    "$CXX" "${OBJS[@]}" kmod_info.o "${ARCH[@]}" -mkernel -nostdlib -Xlinker -kext -Xlinker -export_dynamic \
+      "$MKSDK/Library/x86_64/libkmod.a" "$KMODCXX" "$CCKEXT" -o "$K/Contents/MacOS/$NAME" >> "$LOGS/s0ixstandby.log" 2>&1 \
+      || { tail -20 "$LOGS/s0ixstandby.log"; die "S0ixStandby link"; }
+    strip -x "$K/Contents/MacOS/$NAME"
+    sed "s/__VERSION__/$VER/g" "$W/S0ixStandby/Info.plist" > "$K/Contents/Info.plist"
+    plutil -lint "$K/Contents/Info.plist" > /dev/null
+  )
+  xcrun otool -hv "$O/$NAME.kext/Contents/MacOS/$NAME" | grep -q KEXTBUNDLE || die "S0ixStandby is not a kext"
+  rm -rf "${OUT:?}/$NAME.kext"; cp -R "$O/$NAME.kext" "$OUT/$NAME.kext"; stamp "$OUT/$NAME.kext"
+  say "S0ixStandby $(sha "$OUT/$NAME.kext/Contents/MacOS/$NAME")"
+}
+
+ALL="rm nvrm nvrmfb nvaccel nvrmagdc nmhda plugin translator nvk dlss nvenc latsof nitrosense smcnvidiagpu lilu whateverxe hybridpm hybridcores applealc idisphda mtkwlan mtkbt btleadv usbkeeper s0ixstandby"
 [ $# -gt 0 ] || set -- $ALL
 for s in "$@"; do
   case " $ALL " in *" $s "*) ;; *) die "no stage $s; stages: $ALL" ;; esac

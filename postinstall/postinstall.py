@@ -75,6 +75,7 @@ ARTIFACTS = ['NVRM.kext/Contents/MacOS/NVRM', 'NVRMFB.kext/Contents/MacOS/NVRMFB
              'SimpleMtkBtPatcher.kext/Contents/MacOS/SimpleMtkBtPatcher', 'SimpleMtkBtFw.kext/Contents/MacOS/SimpleMtkBtFw', 'BTLEAdvFixup.kext/Contents/MacOS/BTLEAdvFixup',
              'USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper', 'Lilu.kext/Contents/MacOS/Lilu',
              'IntelHybridCores.kext/Contents/MacOS/IntelHybridCores',
+             'S0ixStandby.kext/Contents/MacOS/S0ixStandby',
              # not a driver: what install runs to download and prepare DLSS
              'dlss-pkg/dlss_fetch.sh', 'dlss-pkg/dlss/dlss_cache', 'dlss-pkg/dlss/nm_unzstd', 'dlss-pkg/dlss/assertfail_trap.ptx']
 # Which forks each compiled file comes from. SMCNvidiaGPU is built with NVRM, so both count
@@ -91,11 +92,12 @@ ARTIFACT_FORKS = {
     'SimpleMtkBtPatcher.kext/Contents/MacOS/SimpleMtkBtPatcher': ['SimpleMtkBtFw'], 'SimpleMtkBtFw.kext/Contents/MacOS/SimpleMtkBtFw': ['SimpleMtkBtFw'], 'BTLEAdvFixup.kext/Contents/MacOS/BTLEAdvFixup': ['ForbiddenItlwm'],
     'USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper': ['USBKeeper'],
     'Lilu.kext/Contents/MacOS/Lilu': ['Lilu'], 'IntelHybridCores.kext/Contents/MacOS/IntelHybridCores': ['IntelHybridCores'],
+    'S0ixStandby.kext/Contents/MacOS/S0ixStandby': ['S0ixStandby'],
     'dlss-pkg/dlss_fetch.sh': ['nvidia-macos-driver'], 'dlss-pkg/dlss/dlss_cache': ['nvidia-macos-driver'], 'dlss-pkg/dlss/nm_unzstd': ['nvidia-macos-driver'],
     'dlss-pkg/dlss/assertfail_trap.ptx': ['nvidia-macos-driver'],
 }
 COMPILED_FOR_EFI = ['Lilu', 'NMHDA', 'NitroEC', 'SMCNvidiaGPU', 'WhateverXe', 'HybridPM', 'IntelHybridCores', 'AppleALC', 'IDispHDA', 'AirportMtkWlan', 'SimpleMtkBtPatcher',
-                    'SimpleMtkBtFw', 'BTLEAdvFixup', 'USBDiskKeeper']
+                    'SimpleMtkBtFw', 'BTLEAdvFixup', 'USBDiskKeeper', 'S0ixStandby']
 EFI_ARTIFACTS = [f'{k}.kext/Contents/MacOS/{k}' for k in COMPILED_FOR_EFI]
 
 

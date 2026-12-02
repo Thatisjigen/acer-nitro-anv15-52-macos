@@ -9,7 +9,7 @@ COMPILED=""
 if [ "${1:-}" = --compiled ]; then COMPILED=$2; shift 2; fi
 bad=0
 run() { echo; echo "== $1"; shift; "$@" || { echo "FAILED: $*"; bad=$((bad + 1)); }; }
-run "shell syntax" bash -n postinstall/build.sh postinstall/rollback.sh tools/check_all.sh
+run "shell syntax" bash -n postinstall/build.sh postinstall/rollback.sh postinstall/clear_metal_cache.sh tools/check_all.sh
 run "python syntax" python3 -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' efi/build_efi.py postinstall/postinstall.py postinstall/drop_flat_weak_binds.py tools/check_identifiers.py tools/sanitize_config.py tools/update_pins.py tests/test_postinstall.py
 run "plist and json" /bin/sh -c 'plutil -lint efi/config.template.plist efi/config.install.template.plist efi/kexts/*/Contents/Info.plist > /dev/null && python3 -c "import json; json.load(open(\"efi/sources.lock.json\")); json.load(open(\"postinstall/manifest.json\"))"'
 run "links between the documents" python3 -I -c '

@@ -33,7 +33,7 @@ OpenCore EFI and post-install scripts for the Acer Nitro ANV15-52: macOS Tahoe w
 | Three displays | ✅ | Panel, USB-C, HDMI |
 | HDR | ✅ | Over USB-C, and HDR10 over HDMI |
 | Monitor control over DDC/CI | ✅ | The brightness of a monitor on HDMI is read; setting it was not tried |
-| Sleep and wake | ✅ | In S0 (Deep Idle): the PC stays asleep until the power button wakes it; macOS wakes it for a moment once an hour for its maintenance |
+| Sleep and wake | ✅ | In S0 (Deep Idle), with S0ixStandby and `SSDT-PWRB-HIDL`: lid open or power button gives a full wake; macOS wakes briefly once an hour for maintenance. Power button while awake has no effect (the EC sends `_QE0` only in standby) |
 | Video decoding on the RTX | ✅ | H.264, HEVC and VP9 wherever macOS's decoders are asked, AV1 in Chrome ([Video on the RTX](#video-on-the-rtx)) |
 | Video decoding on the Iris Xe | ⚠️ | HEVC yes, H.264 no: H.264 decodes on the RTX |
 | Video encoding on the RTX | ✅ | H.264 and HEVC |
@@ -87,10 +87,8 @@ On by default. Take them out of `boot-args` in your `config.plist` to go back. A
 | Boot-args | What they do |
 | --- | --- |
 | `-wex-nv-video` | Safari decodes video on the RTX |
-| `-wex-va-renderer` | Hardware video processing on the Iris Xe. Experimental |
 | `hcmode=4` | Background work on the E-cores only, as on Apple Silicon |
 | `shda-lang=it` | The language of the names of the audio outputs, Italian here: put your own |
-| `-mtkawdl` | AirDrop on the MT7920 |
 | `nmhdavol=1` | Volume and mute for the audio of the displays |
 | `nvfb10bit=1 nvfbhdr=1` | HDR10 over HDMI on the RTX |
 | `nvrmfbddc=1` | DDC/CI for a monitor on the RTX |
@@ -138,6 +136,7 @@ The `full` profile keeps NVRAM in memory, with OpenCore's `OpenVariableRuntimeDx
 ## Known issues
 
 - **Hardware H.264 decoding on the Iris Xe does not work:** Apple's decoder refuses the session, so H.264 decodes on the RTX.
+- **Icons disappear or turn transparent** in the Dock, the menu bar or Finder, or windows draw corrupted, after the graphics drivers changed: the Metal shader caches still hold programs compiled for the drivers that were there before. Run `sudo bash postinstall/clear_metal_cache.sh`, then restart.
 
 ## In this repository
 
@@ -147,7 +146,7 @@ The `full` profile keeps NVRAM in memory, with OpenCore's `OpenVariableRuntimeDx
 
 ## Credits
 
-[b00t0x](https://github.com/b00t0x/WhateverXe) for WhateverXe, [nullmoth](https://github.com/nullmoth/nvidia-macos-driver) for the NVIDIA driver, [acidanthera](https://github.com/acidanthera) for OpenCore, Lilu, VirtualSMC and AppleALC, and [mickys](https://github.com/mickys/nvenc), [ptnzzn](https://github.com/ptnzzn/NitroSense-macOS), [zzzyy678](https://github.com/zzzyy678/SMCNvidiaGPU), [pokipoi](https://github.com/pokipoi/LatSOF-Audio), [rodgod-rr](https://github.com/rodgod-rr/IntelHybridCores) for IntelHybridCores, [JulioNectar](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) for XE-PM, [kitsuneislife](https://github.com/kitsuneislife), [e5u](https://github.com/e5u/SimpleMtkWlan) and [flxxxxddd](https://github.com/flxxxxddd/SimpleMtkBtFw) for the MediaTek Wi-Fi and Bluetooth, the Linux mt76 driver, HighDelay, retropineaple, Dino-VN, Dat Nguyen, GeekAudio, kevineduardo, Ghltbm, kubus, januory, LSmurfs, Julian Buhagiar, renedis, nickk19, vikenzo196, 91270, SaqibAlMalik, thanhnndev, TrDiTu, myvoow, Axel Gneiting and Mel Henning of Mesa, and many others.
+[b00t0x](https://github.com/b00t0x/WhateverXe) for WhateverXe, [nullmoth](https://github.com/nullmoth/nvidia-macos-driver) for the NVIDIA driver, [acidanthera](https://github.com/acidanthera) for OpenCore, Lilu, VirtualSMC and AppleALC, [labrouss](https://github.com/labrouss/S0ixStandby) for S0ixStandby, and [mickys](https://github.com/mickys/nvenc), [ptnzzn](https://github.com/ptnzzn/NitroSense-macOS), [zzzyy678](https://github.com/zzzyy678/SMCNvidiaGPU), [pokipoi](https://github.com/pokipoi/LatSOF-Audio), [rodgod-rr](https://github.com/rodgod-rr/IntelHybridCores) for IntelHybridCores, [JulioNectar](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) for XE-PM, [kitsuneislife](https://github.com/kitsuneislife), [e5u](https://github.com/e5u/SimpleMtkWlan) and [flxxxxddd](https://github.com/flxxxxddd/SimpleMtkBtFw) for the MediaTek Wi-Fi and Bluetooth, the Linux mt76 driver, HighDelay, retropineaple, Dino-VN, Dat Nguyen, GeekAudio, kevineduardo, Ghltbm, kubus, januory, LSmurfs, Julian Buhagiar, renedis, nickk19, vikenzo196, 91270, SaqibAlMalik, thanhnndev, TrDiTu, myvoow, Axel Gneiting and Mel Henning of Mesa, and many others.
 
 ## License
 
