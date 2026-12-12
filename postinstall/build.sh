@@ -871,7 +871,90 @@ stage_s0ixstandby() {   # S0ixStandby of labrouss (BSD-3-Clause): Deep Idle stan
   say "S0ixStandby $(sha "$OUT/$NAME.kext/Contents/MacOS/$NAME")"
 }
 
-ALL="rm nvrm nvrmfb nvaccel nvrmagdc nmhda plugin translator nvk dlss nvenc latsof nitrosense smcnvidiagpu lilu whateverxe hybridpm hybridcores applealc idisphda mtkwlan mtkbt btleadv usbkeeper s0ixstandby"
+stage_rtl8111() {   # RealtekRTL8111 2.4.2 from the fork (GPL-2.0): S5 Wake on LAN (Magic Packet only, clean PME_Status, D0/PLL/PHY restore after disable(), warm-reboot wolCapable).
+  local W=$OBJ/rtl8111/src O=$OBJ/rtl8111/out NAME=RealtekRTL8111 BID=com.insanelymac.RealtekRTL8111 VER=2.4.2 K RES KMODCXX CCKEXT ARCH COMMON OBJS=() f
+  export_tree "$SRC/RTL8111_driver_for_OS_X" "$W"; rm -rf "$O"; mkdir -p "$O"
+  K=$(mksdk)
+  RES=$("$CC" -print-resource-dir)
+  KMODCXX=$SDKROOT/usr/lib/libkmodc++.a; CCKEXT=$RES/lib/darwin/libclang_rt.cc_kext.a
+  [ -r "$KMODCXX" ] && [ -r "$CCKEXT" ] || die "RealtekRTL8111: missing $KMODCXX or $CCKEXT"
+  ARCH=(-arch x86_64 -mmacosx-version-min=10.14)
+  COMMON=("${ARCH[@]}" -mkernel -nostdinc -fno-builtin -fno-common -fno-stack-protector -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT
+    -I"$K/Headers" -I"$W/RealtekRTL8111" -I"$W/RealtekRTL8111/Apple Headers" -Os -ffile-prefix-map="$W"=.)
+  : > "$LOGS/rtl8111.log"
+  (
+    cd "$O"
+    for f in RealtekRTL8111 RealtekRTL8111Hardware RealtekRTL8111Linux-804704; do
+      "$CXX" "${COMMON[@]}" -std=gnu++98 -fapple-kext -fno-rtti -fno-exceptions -include "$W/RealtekRTL8111/RealtekRTL8111-V2-Prefix.pch" \
+        -Wno-deprecated-declarations -Wno-unused-function -Wno-unused-variable -c "$W/RealtekRTL8111/$f.cpp" -o "$f.o" >> "$LOGS/rtl8111.log" 2>&1 \
+        || { tail -20 "$LOGS/rtl8111.log"; die "RealtekRTL8111: $f.cpp"; }
+      OBJS+=("$f.o")
+    done
+    cat > kmod_info.c <<EOC
+#include <mach/mach_types.h>
+extern kern_return_t _start(kmod_info_t *ki, void *data);
+extern kern_return_t _stop(kmod_info_t *ki, void *data);
+__attribute__((visibility("default"))) KMOD_EXPLICIT_DECL($BID, "$VER", _start, _stop)
+__private_extern__ kmod_start_func_t *_realmain = 0;
+__private_extern__ kmod_stop_func_t *_antimain = 0;
+__private_extern__ int _kext_apple_cc = __APPLE_CC__;
+EOC
+    "$CC" "${COMMON[@]}" -c kmod_info.c -o kmod_info.o >> "$LOGS/rtl8111.log" 2>&1 || { tail -20 "$LOGS/rtl8111.log"; die "RealtekRTL8111: kmod_info"; }
+    mkdir -p "$NAME.kext/Contents/MacOS"
+    ZERO_AR_DATE=1 "$CXX" "${OBJS[@]}" kmod_info.o "${ARCH[@]}" -mkernel -nostdlib -Xlinker -kext -Xlinker -export_dynamic -Xlinker -oso_prefix -Xlinker "$O/" \
+      "$K/Library/x86_64/libkmod.a" "$KMODCXX" "$CCKEXT" -o "$NAME.kext/Contents/MacOS/$NAME" >> "$LOGS/rtl8111.log" 2>&1 \
+      || { tail -20 "$LOGS/rtl8111.log"; die "RealtekRTL8111 link"; }
+    strip -S "$NAME.kext/Contents/MacOS/$NAME"
+    python3 -I - "$W/RealtekRTL8111/RealtekRTL8111-Info.plist" "$NAME.kext/Contents/Info.plist" "$NAME" "$VER" <<'PY'
+import sys
+src, dst, name, ver = sys.argv[1:5]
+s = open(src, encoding='utf-8').read()
+for k, v in {
+    '${EXECUTABLE_NAME}': name,
+    '${PRODUCT_NAME:rfc1034identifier}': name,
+    '${PRODUCT_NAME}': name,
+    '$(MARKETING_VERSION)': ver,
+    '$(CURRENT_PROJECT_VERSION)': ver,
+    '$MODULE_VERSION': ver,
+}.items():
+    s = s.replace(k, v)
+assert '$(' not in s and '${' not in s and '$MODULE' not in s, 'unexpanded variable in RealtekRTL8111 Info.plist'
+open(dst, 'w', encoding='utf-8').write(s)
+PY
+    plutil -lint "$NAME.kext/Contents/Info.plist" > /dev/null
+  )
+  xcrun otool -hv "$O/$NAME.kext/Contents/MacOS/$NAME" | grep -q KEXTBUNDLE || die "RealtekRTL8111 is not a kext"
+  rm -rf "${OUT:?}/$NAME.kext"; cp -R "$O/$NAME.kext" "$OUT/$NAME.kext"; stamp "$OUT/$NAME.kext"
+  say "RealtekRTL8111 $(sha "$OUT/$NAME.kext/Contents/MacOS/$NAME")"
+}
+
+stage_s5lanwake() {   # S5LanWake (MIT, in-repo): Lilu plugin that re-enables GPE 0x42 (RP07 LAN_WAKE#) and clears PCIEXP_WAKE_DIS on S5 power-off after AppleACPIPlatform disables all GPEs.
+  local S=$HERE/S5LanWake O=$OBJ/s5lanwake/out NAME=S5LanWake VER=1.0.0 K EXE FLAGS
+  K=$(mksdk)
+  rm -rf "$O"; mkdir -p "$O/obj" "$O/$NAME.kext/Contents/MacOS"; EXE=$O/$NAME.kext/Contents/MacOS/$NAME
+  FLAGS=(-arch x86_64 -mmacosx-version-min=10.13 -O2 -fno-builtin -fno-common -fno-stack-protector -fno-asynchronous-unwind-tables -mno-red-zone
+    -nostdinc -DKERNEL -DKERNEL_PRIVATE -D__APPLE__ -D__MACH__ -DDRIVER_PRIVATE -DAPPLE -DNeXT -DPRODUCT_NAME=$NAME -DMODULE_VERSION=$VER
+    -I"$K/Headers" -I"$LILU_SDK" -ffile-prefix-map="$S"=/S5LanWake -ffile-prefix-map="$K"=/MacKernelSDK -ffile-prefix-map="$LILU_SDK"=/Lilu)
+  : > "$LOGS/s5lanwake.log"
+  {
+    "$CXX" "${FLAGS[@]}" -std=c++17 -fapple-kext -fno-exceptions -fno-rtti -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations \
+      -c "$S/S5LanWake.cpp" -o "$O/obj/S5LanWake.o" &&
+    "$CXX" "${FLAGS[@]}" -std=c++17 -fapple-kext -fno-exceptions -fno-rtti -Wno-unused-parameter -Wno-deprecated-declarations \
+      -c "$LILU_SDK/Library/plugin_start.cpp" -o "$O/obj/plugin_start.o" &&
+    "$CC" "${FLAGS[@]}" -c "$S/kmod_info.c" -o "$O/obj/kmod_info.o" &&
+    ZERO_AR_DATE=1 "$(xcrun -f ld)" -arch x86_64 -kext -undefined dynamic_lookup -no_fixup_chains -macos_version_min 10.13 -oso_prefix "$O/" -o "$EXE" \
+      "$O/obj/S5LanWake.o" "$O/obj/plugin_start.o" "$O/obj/kmod_info.o" "$K/Library/x86_64/libkmod.a" &&
+    strip -S "$EXE";
+  } >> "$LOGS/s5lanwake.log" 2>&1 || { tail -20 "$LOGS/s5lanwake.log"; die "S5LanWake"; }
+  cp "$S/Info.plist" "$O/$NAME.kext/Contents/Info.plist"
+  plutil -lint "$O/$NAME.kext/Contents/Info.plist" > /dev/null
+  nm "$EXE" | grep -q " _kmod_info$" || die "S5LanWake has no kmod_info"
+  xcrun otool -hv "$EXE" | grep -q KEXTBUNDLE || die "S5LanWake is not a kext"
+  rm -rf "${OUT:?}/$NAME.kext"; cp -R "$O/$NAME.kext" "$OUT/$NAME.kext"; stamp "$OUT/$NAME.kext"
+  say "S5LanWake $(sha "$OUT/$NAME.kext/Contents/MacOS/$NAME")"
+}
+
+ALL="rm nvrm nvrmfb nvaccel nvrmagdc nmhda plugin translator nvk dlss nvenc latsof nitrosense smcnvidiagpu lilu whateverxe hybridpm hybridcores applealc idisphda mtkwlan mtkbt btleadv usbkeeper s0ixstandby rtl8111 s5lanwake"
 [ $# -gt 0 ] || set -- $ALL
 for s in "$@"; do
   case " $ALL " in *" $s "*) ;; *) die "no stage $s; stages: $ALL" ;; esac

@@ -62,11 +62,14 @@ KEXT_COMMENTS = {
     'IDispHDA.kext': 'IDispHDA, AppleALC fork branch acer/current: audio of the Iris Xe over USB-C',
     'USBDiskKeeper.kext': 'USBDiskKeeper, USBKeeper main: the USB disk OpenCore starts from stays attached when its port drops it at wake; needs Lilu',
     'S0ixStandby.kext': 'S0ixStandby 0.6.7 (labrouss, BSD-3-Clause), fork branch acer/current: Deep Idle standby calls and Alder/Raptor Lake defaults',
+    'RealtekRTL8111.kext': 'RealtekRTL8111 2.4.2 (Mieze, GPL-2.0), fork branch acer/current: S5 Wake on LAN (Magic Packet only, PME cleanup, D0/PLL/PHY restore, warm-reboot wolCapable)',
+    'S5LanWake.kext': 'S5LanWake 1.0.0 (MIT, in-repo): Lilu plugin that re-enables GPE 0x42 (RP07 LAN_WAKE#) and clears PCIEXP_WAKE_DIS on S5 power-off (-s5woloff turns it off)',
 }
 ACPI_COMMENTS = {'SSDT-NITRO.aml': 'NTRO device for NitroEC: EC RAM window 0xFE708500, firmware controls, Darwin only',
                  'SSDT-DEEPIDLE.aml': 'Deep Idle for macOS: \\_SB.LPS0 and \\_GPE.LXEN under Darwin, so macOS sleeps in S0. From labrouss\'s S0ixStandby',
-                 'SSDT-PWRB-QE0.aml': 'Power button for macOS: the EC query _QE0 notifies PWRB under Darwin, and PWRB wakes on the EC\'s GPE 0x6E',
-                 'SSDT-PWRB-HIDL.aml': 'Power button EC bit for macOS: sets EC0.HIDL = 1 under Darwin, so a power button press wakes Deep Idle through EC _QE0 as a full wake'}
+                 'SSDT-PWRB-QE0.aml': 'Power button for macOS: the EC query _QE0 notifies PWRB under Darwin (falls through to XQE0 on other OSes), and PWRB wakes on the EC\'s GPE 0x6E',
+                 'SSDT-PWRB-HIDL.aml': 'Power button EC bit for macOS: sets EC0.HIDL = 1 under Darwin, so a power button press wakes Deep Idle through EC _QE0 as a full wake',
+                 'SSDT-FIXSHUTDOWN-WOL-ANV.aml': 'macOS S5 shutdown PME cleanup and RP07 LAN WoL arming; calls ZPTS for all OSes and handles Darwin S5 only'}
 COMMENTS = {
     'preserve firmware MMIO 0xFF000000 containing panic CR2 0xFF09804C; hardware test pending': 'Keep the firmware MMIO at 0xFF000000: without it, a page fault at boot',
     'remove one duplicate 101-byte Acer AEVD SSDT; preserve the other original': 'Remove one of the two 101-byte Acer AEVD SSDTs; the other stays',

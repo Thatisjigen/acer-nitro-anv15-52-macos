@@ -12,7 +12,8 @@ The rule of this repository: **no Apple binary and no third-party package unless
 | `efi/kexts/XHCI-unsupported.kext/Contents/Info.plist` | GPL-2.0 ([text](../efi/licenses/GPL-2.0.txt)) | By RehabMan, with more IDs than in his repository; only an `Info.plist` |
 | `efi/acpi/SSDT-NITRO.*` | GPL-3.0 | From ptnzzn's fork of NitroSense-macOS |
 | `efi/acpi/SSDT-DEEPIDLE.*` | BSD-3-Clause ([text](../efi/licenses/S0ixStandby-BSD-3-Clause.txt)) | From [labrouss's S0ixStandby](https://github.com/labrouss/S0ixStandby): the source as it is, compiled with `iasl` 20260930 |
-| `efi/acpi/SSDT-PWRB-QE0.*`, `efi/acpi/SSDT-PWRB-HIDL.*` | MIT ([LICENSE](../LICENSE)) | Written for this project |
+| `efi/acpi/SSDT-PWRB-QE0.*`, `efi/acpi/SSDT-PWRB-HIDL.*`, `efi/acpi/SSDT-FIXSHUTDOWN-WOL-ANV.*` | MIT ([LICENSE](../LICENSE)) | Written for this project |
+| `postinstall/S5LanWake/` | MIT ([LICENSE](../LICENSE)) | Written for this project: Lilu plugin source for S5 GPE `0x42` Wake on LAN, compiled on your machine against Lilu's SDK (BSD-3-Clause) |
 | `efi/acpi/SSDT-USB-Reset.*` | Not stated | Copied from the EFI of NullMoth's 1401 app: 110 bytes, one condition on `_STA`. To be redone separately if the author asks |
 | `postinstall/drop_flat_weak_binds.py`, `blendtest.m`, `nvk-requirements.txt` | MIT | Written for this project |
 
@@ -52,6 +53,7 @@ URLs and hashes are in [efi/sources.lock.json](../efi/sources.lock.json) and [po
 | HybridPM | Thou Shalt Not Profit 1.0 | XE-PM code by JulioNectar: non-profit use, same license |
 | WhateverXe, AppleALC, Lilu, S0ixStandby | BSD-3-Clause | Lilu: acidanthera's 1.7.2 and one commit. S0ixStandby: labrouss's 0.6.7 and three commits ([text](../efi/licenses/S0ixStandby-BSD-3-Clause.txt)) |
 | SimpleMtkWlan | GPL-2.0 | Without its firmware, which is generated at build |
+| RTL8111_driver_for_OS_X | GPL-2.0 | Mieze's 2.4.2 and one commit for S5 Wake on LAN and PME state |
 | SimpleMtkBtFw (the loader and the patcher) | GPL-3.0 | |
 | LatSOF-Audio, nvenc, SMCNvidiaGPU | MIT | |
 | IntelHybridCores | MIT | By rodgod-rr (Rodrigo Lacerda Rangel Santos): his `main`, unchanged |

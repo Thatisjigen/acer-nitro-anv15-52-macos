@@ -5,7 +5,7 @@ Two profiles, built by `efi/build_efi.py` in `build/EFI/EFI/`:
 | Profile | Folder | What for | Compile? |
 | --- | --- | --- | --- |
 | `install` | `OC-INSTALL` | Install macOS, recovery. The config that installed macOS on the test machine | No, downloads only |
-| `full` | `OC` | The system with the drivers | Yes: fifteen kexts, from the forks and USBKeeper |
+| `full` | `OC` | The system with the drivers | Yes: seventeen kexts, from the forks, USBKeeper and in-repo `S5LanWake` |
 
 Neither has `EFI/BOOT/BOOTx64.efi`, and `LauncherOption` is `Disabled`: rEFInd stays the main boot manager and OpenCore is one of its entries ([refind-opencore.conf](refind-opencore.conf)). Linux and Windows start from their own rEFInd entries, without going through OpenCore.
 
@@ -30,12 +30,13 @@ Want your own values? Write `private/identity.json` with the keys `SystemSerialN
 | Processors | `acpi/SSDT-PLUG-ANV` | 20 `Processor` objects with the UIDs read from the MADT of this PC |
 | EC and USB | `acpi/SSDT-EC-USBX-ANV` | A fake EC for macOS; the real EC0 stays |
 | Clock | `acpi/SSDT-AWAC-ANV` | Legacy RTC, only with Darwin |
-| `_OSI` | `acpi/SSDT-XOSI-ANV` and an ACPI patch | The rename is limited to the Acer DSDT of 232164 bytes |
+| `_OSI` | `acpi/SSDT-XOSI-ANV` and an ACPI patch | `XOSI` emulates Windows under Darwin and falls through to native `_OSI` on other OSes; `TableLength` is `0` so BIOS options that change the DSDT length (such as Wake on LAN) do not skip the patch |
 | USB | `acpi/SSDT-USB-Reset`, `kexts/UTBMap-ANV.kext` | A map with the 9 real ports and their type |
 | Brightness | `acpi/SSDT-PNLF-ANV` | PNLF with UID 19 for WhateverXe |
 | NitroSense EC | `acpi/SSDT-NITRO` | EC window `0xFE708500`, only with Darwin |
 | Sleep | `acpi/SSDT-DEEPIDLE` | Offers macOS Deep Idle, `\_SB.LPS0` and `\_GPE.LXEN`, only with Darwin: macOS sleeps in S0. In S3 this board wakes by itself through its USB controller after a few seconds. From [labrouss's S0ixStandby](https://github.com/labrouss/S0ixStandby), as it is |
-| Power button | `acpi/SSDT-PWRB-QE0`, `acpi/SSDT-PWRB-HIDL` and an ACPI patch | The EC reports a press as query `_QE0`, which the firmware hands only to Windows' HID driver and only while EC RAM bit `EC0.HIDL` (`0x61` bit 0) is set. Under Darwin `SSDT-PWRB-HIDL` sets `EC0.HIDL = 1` in `PWRB._INI`, and `SSDT-PWRB-QE0` notifies `PWRB` on `_QE0` and gives it the EC's wake GPE `0x6E` (the patch renames `_QE0` to `XQE0` in the Acer DSDT of 232164 bytes only). Together they give a full wake from Deep Idle via the power button; while awake the EC does not send `_QE0` |
+| Power button | `acpi/SSDT-PWRB-QE0`, `acpi/SSDT-PWRB-HIDL` and an ACPI patch | The EC reports a press as query `_QE0`, which the firmware hands only to Windows' HID driver and only while EC RAM bit `EC0.HIDL` (`0x61` bit 0) is set. Under Darwin `SSDT-PWRB-HIDL` sets `EC0.HIDL = 1` in `PWRB._INI`, and `SSDT-PWRB-QE0` notifies `PWRB` on `_QE0` (falling through to `XQE0` on other OSes) and gives it the EC's wake GPE `0x6E` (the patch renames `_QE0` to `XQE0` in the `ACRPRDCT` DSDT with `TableLength = 0`). Together they give a full wake from Deep Idle via the power button; while awake the EC does not send `_QE0` |
+| Shutdown & Wake on LAN | `acpi/SSDT-FIXSHUTDOWN-WOL-ANV` and an ACPI patch | Renames `_PTS(1)` to `ZPTS(1)` in the `ACRPRDCT` DSDT (`TableLength = 0`). Always calls `ZPTS(Arg0)`, then under Darwin on S5 (`Arg0 == 5`) disarms non-LAN PME wake sources (`XHCI`, `TXHC`, `XDCI`, `HDAS`, `CNVW`, `TDM0`, `TDM1`, `RP05`) so macOS shuts down cleanly with BIOS Wake on LAN enabled, and arms `RP07` (Realtek `10EC:2600`) + GPE `0x42`. Paired with `S5LanWake.kext` and the `RealtekRTL8111` fork |
 | RTX power | `acpi/SSDT-PEGP-PINS-ANV` | Off in the config. The firmware fills the RTX's reset and power pads with statements macOS skips; this table repeats them, only with Darwin. `nvrtd3=2` needs it, and on its own it switches nothing ([README](../README.md#rtx-power-off)) |
 | Duplicate table | `ACPI/Delete` in the config | Removes one of the two 101-byte `ACRPRDCT` SSDTs: otherwise `AE_ALREADY_EXISTS` on AEVD |
 | Memory | `Booter/MmioWhitelist` | Keeps the MMIO at `0xFF000000`: without it, a page fault at boot |
@@ -65,7 +66,7 @@ The EDID in `DeviceProperties` (`AAPL00,override-no-connect`) is the one of the 
 | SMC | VirtualSMC, SMCBatteryManager, SMCNvidiaGPU |
 | Input | VoodooI2C with its plugins, VoodooI2CHID, VoodooPS2Controller with its keyboard plugin |
 | USB | USBToolBox, UTBMap-ANV, XHCI-unsupported, USBDiskKeeper (the USB stick OpenCore starts from stays attached when its port drops it at wake) |
-| Network | RealtekRTL8111, AirportMtkWlan, SimpleMtkBtFw, SimpleMtkBtPatcher, BTLEAdvFixup, BlueToolFixup: the original MediaTek MT7920. AirportMtkWlan and BTLEAdvFixup give it AirDrop on by default. SimpleMtkBtFw gets one more USB match, `13D3:3622`, the Bluetooth of this laptop. SimpleMtkBtPatcher is compiled from the fork: it touches only the transfers of the MediaTek controller, and prepares USB buffers read only, without the backtraces the release logs for every USB transfer |
+| Network | RealtekRTL8111 (fork branch `acer/current`: S5 Magic Packet Wake on LAN, clean PME_Status, D0/PLL/PHY restore after `disable()`, warm-reboot `wolCapable`), S5LanWake (in-repo Lilu plugin: re-enables GPE `0x42` and clears `PCIEXP_WAKE_DIS` on S5 power-off; `-s5woloff` turns it off), AirportMtkWlan, SimpleMtkBtFw, SimpleMtkBtPatcher, BTLEAdvFixup, BlueToolFixup: the original MediaTek MT7920. AirportMtkWlan and BTLEAdvFixup give it AirDrop on by default. SimpleMtkBtFw gets one more USB match, `13D3:3622`, the Bluetooth of this laptop. SimpleMtkBtPatcher is compiled from the fork: it touches only the transfers of the MediaTek controller, and prepares USB buffers read only, without the backtraces the release logs for every USB transfer |
 | Laptop | NitroEC, S0ixStandby (labrouss's 0.6.7, fork branch `acer/current`: Deep Idle `_DSM` calls, HPET comparator fix, and Alder/Raptor Lake defaults for `s0ixfn=0x198`, Wi-Fi D3, HDA clock/power gating and leaving the iGPU untouched) |
 
 **Lilu comes from the fork,** which is acidanthera's 1.7.2 with one commit: 16 KiB for the plugins' trampolines instead of 4. The kexts of this EFI took 4077 of the 4096 bytes, and a route that finds no room fails while Lilu still reports success: with the 60 bytes of IntelHybridCores, IDispHDA lost its last three routes and the DisplayPort audio of the Iris Xe was gone. With 16 KiB the kexts here take 4176 bytes and every route is there. `build` compiles it and puts it in the bundle of acidanthera's release; it is the same file as on the test machine.
@@ -126,7 +127,7 @@ Among the binaries, everything downloaded matches the test machine byte for byte
 | File | Difference |
 | --- | --- |
 | `AirportItlwm` | Tested: build `738d4c6`. Downloaded: `7204c69`, because the `v2.4.0-alpha` release was published again and the old build is gone. **Not tested** |
-| `Lilu`, `WhateverXe`, `IntelHybridCores`, `AppleALC`, `NMHDA`, `SMCNvidiaGPU`, `HybridPM`, `NitroEC`, `IDispHDA`, `AirportMtkWlan`, `SimpleMtkBtPatcher`, `SimpleMtkBtFw`, `BTLEAdvFixup`, `USBDiskKeeper`, `S0ixStandby` | Compiled by you, in release, from the latest commit of the forks and of USBKeeper: see [postinstall/README.md](../postinstall/README.md). `S0ixStandby` reproduces the tested binary byte for byte with the same Command Line Tools; the others may differ in UUID, debug map or version string as that page says. `AirportMtkWlan` holds MediaTek's firmware: do not publish it |
+| `Lilu`, `WhateverXe`, `IntelHybridCores`, `AppleALC`, `NMHDA`, `SMCNvidiaGPU`, `HybridPM`, `NitroEC`, `IDispHDA`, `AirportMtkWlan`, `SimpleMtkBtPatcher`, `SimpleMtkBtFw`, `BTLEAdvFixup`, `USBDiskKeeper`, `S0ixStandby`, `RealtekRTL8111`, `S5LanWake` | Compiled by you, in release, from the latest commit of the forks, USBKeeper and `postinstall/S5LanWake`: see [postinstall/README.md](../postinstall/README.md). `S0ixStandby` reproduces the tested binary byte for byte with the same Command Line Tools; the others may differ in UUID, debug map or version string as that page says. `AirportMtkWlan` holds MediaTek's firmware: do not publish it |
 | `NMLibVal` | None: the kext that ran, from this repository |
 | `UTBMap-ANV`, `EHD0Off-ANV`, `AppleALC`, `HybridPM` | Only comment strings in their `Info.plist` |
 

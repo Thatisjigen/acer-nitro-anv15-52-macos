@@ -72,7 +72,7 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>Power button for macOS: the EC query _QE0 notifies PWRB under Darwin, and PWRB wakes on the EC's GPE 0x6E</string>
+				<string>Power button for macOS: the EC query _QE0 notifies PWRB under Darwin (falls through to XQE0 on other OSes), and PWRB wakes on the EC's GPE 0x6E</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
@@ -85,6 +85,14 @@
 				<true/>
 				<key>Path</key>
 				<string>SSDT-PWRB-HIDL.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>macOS S5 shutdown PME cleanup and RP07 LAN WoL arming; calls ZPTS for all OSes and handles Darwin S5 only</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-FIXSHUTDOWN-WOL-ANV.aml</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
@@ -152,7 +160,7 @@
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
-				<integer>232164</integer>
+				<integer>0</integer>
 				<key>TableSignature</key>
 				<data>
 				RFNEVA==
@@ -192,7 +200,47 @@
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
-				<integer>232164</integer>
+				<integer>0</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>Acer DSDT _PTS(1) to ZPTS(1), replaced by SSDT-FIXSHUTDOWN-WOL-ANV</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				X1BUUwE=
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				QUNSUFJEQ1Q=
+				</data>
+				<key>Replace</key>
+				<data>
+				WlBUUwE=
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>0</integer>
 				<key>TableSignature</key>
 				<data>
 				RFNEVA==
@@ -331,6 +379,24 @@
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/Lilu</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>S5LanWake.kext</string>
+				<key>Comment</key>
+				<string>S5LanWake 1.0.0 (MIT, in-repo): Lilu plugin that re-enables GPE 0x42 (RP07 LAN_WAKE#) and clears PCIEXP_WAKE_DIS on S5 power-off (-s5woloff turns it off)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/S5LanWake</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -506,7 +572,7 @@
 				<key>BundlePath</key>
 				<string>RealtekRTL8111.kext</string>
 				<key>Comment</key>
-				<string>V2.4.2</string>
+				<string>RealtekRTL8111 2.4.2 (Mieze, GPL-2.0), fork branch acer/current: S5 Wake on LAN (Magic Packet only, PME cleanup, D0/PLL/PHY restore, warm-reboot wolCapable)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>

@@ -76,6 +76,8 @@ ARTIFACTS = ['NVRM.kext/Contents/MacOS/NVRM', 'NVRMFB.kext/Contents/MacOS/NVRMFB
              'USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper', 'Lilu.kext/Contents/MacOS/Lilu',
              'IntelHybridCores.kext/Contents/MacOS/IntelHybridCores',
              'S0ixStandby.kext/Contents/MacOS/S0ixStandby',
+             'RealtekRTL8111.kext/Contents/MacOS/RealtekRTL8111',
+             'S5LanWake.kext/Contents/MacOS/S5LanWake',
              # not a driver: what install runs to download and prepare DLSS
              'dlss-pkg/dlss_fetch.sh', 'dlss-pkg/dlss/dlss_cache', 'dlss-pkg/dlss/nm_unzstd', 'dlss-pkg/dlss/assertfail_trap.ptx']
 # Which forks each compiled file comes from. SMCNvidiaGPU is built with NVRM, so both count
@@ -93,11 +95,13 @@ ARTIFACT_FORKS = {
     'USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper': ['USBKeeper'],
     'Lilu.kext/Contents/MacOS/Lilu': ['Lilu'], 'IntelHybridCores.kext/Contents/MacOS/IntelHybridCores': ['IntelHybridCores'],
     'S0ixStandby.kext/Contents/MacOS/S0ixStandby': ['S0ixStandby'],
+    'RealtekRTL8111.kext/Contents/MacOS/RealtekRTL8111': ['RTL8111_driver_for_OS_X'],
+    'S5LanWake.kext/Contents/MacOS/S5LanWake': [],
     'dlss-pkg/dlss_fetch.sh': ['nvidia-macos-driver'], 'dlss-pkg/dlss/dlss_cache': ['nvidia-macos-driver'], 'dlss-pkg/dlss/nm_unzstd': ['nvidia-macos-driver'],
     'dlss-pkg/dlss/assertfail_trap.ptx': ['nvidia-macos-driver'],
 }
 COMPILED_FOR_EFI = ['Lilu', 'NMHDA', 'NitroEC', 'SMCNvidiaGPU', 'WhateverXe', 'HybridPM', 'IntelHybridCores', 'AppleALC', 'IDispHDA', 'AirportMtkWlan', 'SimpleMtkBtPatcher',
-                    'SimpleMtkBtFw', 'BTLEAdvFixup', 'USBDiskKeeper', 'S0ixStandby']
+                    'SimpleMtkBtFw', 'BTLEAdvFixup', 'USBDiskKeeper', 'S0ixStandby', 'RealtekRTL8111', 'S5LanWake']
 EFI_ARTIFACTS = [f'{k}.kext/Contents/MacOS/{k}' for k in COMPILED_FOR_EFI]
 
 

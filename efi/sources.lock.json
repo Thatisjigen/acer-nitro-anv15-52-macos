@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "date": "2026-12-02",
+ "date": "2026-12-12",
  "opencore": "1.0.9 RELEASE 78d5ff8",
  "tools": {
   "asset": "OpenCore-1.0.9",
@@ -224,11 +224,8 @@
     "same_as_tested": true
    },
    "RealtekRTL8111": {
-    "asset": "RealtekRTL8111-2.4.2",
-    "root": "RealtekRTL8111-V2.4.2/Release/RealtekRTL8111.kext",
-    "plist_sha256": "6b8a99e7c4addb5bd3c2c23b1b13f529805ad77b8b5f7d5d8d874ba8ac7377e2",
-    "binary_sha256": "58466468a3dc6264150d7635c9d2ebcdd57dad4d44c363510dddc3feb771324c",
-    "same_as_tested": true
+    "compiled": true,
+    "tested_binary_sha16": "9c7e153bc7cae80d"
    },
    "RestrictEvents": {
     "asset": "RestrictEvents-1.1.7",
@@ -329,7 +326,7 @@
    },
    "WhateverXe": {
     "compiled": true,
-    "tested_binary_sha16": "c405c6c3b894f50b"
+    "tested_binary_sha16": "17a5a5f6894766a9"
    },
    "XHCI-unsupported": {
     "local": "efi/kexts/XHCI-unsupported.kext",
@@ -413,6 +410,10 @@
    "S0ixStandby": {
     "compiled": true,
     "tested_binary_sha16": "15b10db7067fbe3b"
+   },
+   "S5LanWake": {
+    "compiled": true,
+    "tested_binary_sha16": "45f7a82f834a7efa"
    }
   },
   "install": {

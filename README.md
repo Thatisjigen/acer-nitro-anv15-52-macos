@@ -27,7 +27,7 @@ OpenCore EFI and post-install scripts for the Acer Nitro ANV15-52: macOS Tahoe w
 | Iris Xe and RTX 5050 acceleration | ✅ | Together: Metal 2 on the Iris Xe, Metal 3 and Metal 4 on the RTX |
 | GPU for each app | ✅ | macOS's own processes on the Iris Xe, apps on the RTX; one app can be changed in NitroSense ([GPU for each app](#gpu-for-each-app)) |
 | AMFI | ✅ | On, with [NMLibVal](#amfi) in the EFI |
-| Internal panel | ✅ | 180 Hz, brightness, HiDPI |
+| Internal panel | ✅ | 180 Hz, brightness, HiDPI; clamshell mode disables the built-in panel on closed-lid boot when an external monitor is connected (including on the RTX) |
 | HDMI | ✅ | Up to 1080p at 144 Hz and 4K at 60 Hz; a monitor plugged in later lights up |
 | USB-C video | ✅ | One display, hot plug |
 | Three displays | ✅ | Panel, USB-C, HDMI |
@@ -44,7 +44,7 @@ OpenCore EFI and post-install scripts for the Acer Nitro ANV15-52: macOS Tahoe w
 | Audio | ✅ | Speakers, headphones, internal microphone; HDMI and USB-C audio with volume and mute |
 | Keyboard, Fn keys, trackpad, webcam, USB | ✅ | |
 | Battery, charge limit, fans, sensors | ✅ | NitroSense app, the RTX's sensors included |
-| Ethernet | ✅ | The driver loads; not tried with a cable |
+| Ethernet | ✅ | Realtek Killer E2600 with S5 Wake on LAN via Magic Packet (`RTL8111_driver_for_OS_X` fork, `SSDT-FIXSHUTDOWN-WOL-ANV`, and `S5LanWake`), including after warm reboots |
 | Wi-Fi and Bluetooth, MediaTek MT7920 | ✅ | Wi-Fi 6. An Intel card works too, tried with an AC 8265: swap the kexts, see [efi/README.md](efi/README.md#kexts) |
 | AirDrop | ✅ | With a Pixel through Quick Share: about 10 MB/s to the phone, 13 MB/s from it. Not tried with an iPhone |
 | Powering off the RTX | ⚙️ | Off by default: `nvrtd3=2` turns it on ([RTX power-off](#rtx-power-off)) |
@@ -146,7 +146,7 @@ The `full` profile keeps NVRAM in memory, with OpenCore's `OpenVariableRuntimeDx
 
 ## Credits
 
-[b00t0x](https://github.com/b00t0x/WhateverXe) for WhateverXe, [nullmoth](https://github.com/nullmoth/nvidia-macos-driver) for the NVIDIA driver, [acidanthera](https://github.com/acidanthera) for OpenCore, Lilu, VirtualSMC and AppleALC, [labrouss](https://github.com/labrouss/S0ixStandby) for S0ixStandby, and [mickys](https://github.com/mickys/nvenc), [ptnzzn](https://github.com/ptnzzn/NitroSense-macOS), [zzzyy678](https://github.com/zzzyy678/SMCNvidiaGPU), [pokipoi](https://github.com/pokipoi/LatSOF-Audio), [rodgod-rr](https://github.com/rodgod-rr/IntelHybridCores) for IntelHybridCores, [JulioNectar](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) for XE-PM, [kitsuneislife](https://github.com/kitsuneislife), [e5u](https://github.com/e5u/SimpleMtkWlan) and [flxxxxddd](https://github.com/flxxxxddd/SimpleMtkBtFw) for the MediaTek Wi-Fi and Bluetooth, the Linux mt76 driver, HighDelay, retropineaple, Dino-VN, Dat Nguyen, GeekAudio, kevineduardo, Ghltbm, kubus, januory, LSmurfs, Julian Buhagiar, renedis, nickk19, vikenzo196, 91270, SaqibAlMalik, thanhnndev, TrDiTu, myvoow, Axel Gneiting and Mel Henning of Mesa, and many others.
+[b00t0x](https://github.com/b00t0x/WhateverXe) for WhateverXe, [nullmoth](https://github.com/nullmoth/nvidia-macos-driver) for the NVIDIA driver, [acidanthera](https://github.com/acidanthera) for OpenCore, Lilu, VirtualSMC and AppleALC, [labrouss](https://github.com/labrouss/S0ixStandby) for S0ixStandby, [Mieze](https://github.com/Mieze/RTL8111_driver_for_OS_X) for RealtekRTL8111, and [mickys](https://github.com/mickys/nvenc), [ptnzzn](https://github.com/ptnzzn/NitroSense-macOS), [zzzyy678](https://github.com/zzzyy678/SMCNvidiaGPU), [pokipoi](https://github.com/pokipoi/LatSOF-Audio), [rodgod-rr](https://github.com/rodgod-rr/IntelHybridCores) for IntelHybridCores, [JulioNectar](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) for XE-PM, [kitsuneislife](https://github.com/kitsuneislife), [e5u](https://github.com/e5u/SimpleMtkWlan) and [flxxxxddd](https://github.com/flxxxxddd/SimpleMtkBtFw) for the MediaTek Wi-Fi and Bluetooth, the Linux mt76 driver, HighDelay, retropineaple, Dino-VN, Dat Nguyen, GeekAudio, kevineduardo, Ghltbm, kubus, januory, LSmurfs, Julian Buhagiar, renedis, nickk19, vikenzo196, 91270, SaqibAlMalik, thanhnndev, TrDiTu, myvoow, Axel Gneiting and Mel Henning of Mesa, and many others.
 
 ## License
 

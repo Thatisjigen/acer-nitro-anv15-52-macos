@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "date": "2026-12-02",
+ "date": "2026-12-12",
  "tested": {
   "macos_version": "26.7.3",
   "macos_builds": [
@@ -23,7 +23,7 @@
    "url": "https://github.com/Thatisjigen/WhateverXe.git",
    "ref": "acer/current",
    "license": "BSD-3-Clause",
-   "tested_commit": "0517a42149494fe64fbd00fe7eeedb809343555c"
+   "tested_commit": "14e0e08f989dd18ff8f0f4b4fa3275384ea40dc9"
   },
   "nvenc": {
    "url": "https://github.com/Thatisjigen/nvenc.git",
@@ -102,6 +102,12 @@
    "ref": "acer/current",
    "license": "BSD-3-Clause",
    "tested_commit": "0b0f609b5a9d0a961bd323748e289c9507f3d22d"
+  },
+  "RTL8111_driver_for_OS_X": {
+   "url": "https://github.com/Thatisjigen/RTL8111_driver_for_OS_X.git",
+   "ref": "acer/current",
+   "license": "GPL-2.0",
+   "tested_commit": "a454e4259928404355fea6209d2f554eb998f468"
   }
  },
  "git_deps": {
@@ -401,9 +407,9 @@
    "reference_sha256": "81d4637c0574ee9860004513ca960c5b506ba03a8c2561d816405bb444023634"
   },
   "WhateverXe.kext/Contents/MacOS/WhateverXe": {
-   "sha256": "c405c6c3b894f50b80c94aff0b0652cb79e2eea3493476a2626a98882dac1807",
-   "sha256_without_uuid": "cc32093ad0fe0a487963eec88a0029284a7cce7aa0493c2dbc30c3fffdd45bc4",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "17a5a5f6894766a9ad04452158afac371cfdc97b9d2e73899ee197b82495cc11",
+   "sha256_without_uuid": "c531ac69d04e36d4e4b067eefb045d68d3eff7f3e9d15e620e23680d89cbf02b",
+   "note": "what ran on the reference machine on 12 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "HybridPM.kext/Contents/MacOS/HybridPM": {
    "sha256": "497d7923b88440a76d4ac7a778f902c63b42bf1db94d905422ba85c13f964473",
@@ -464,6 +470,15 @@
   "S0ixStandby.kext/Contents/MacOS/S0ixStandby": {
    "sha256": "15b10db7067fbe3b784cb166fdd4691cb280e3b45b8e49a2cf02a3c15951dafc",
    "sha256_without_uuid": "d70a54233bf3cb5180a6237e449828b586c935645f54a10b3feb4d404863817a"
+  },
+  "RealtekRTL8111.kext/Contents/MacOS/RealtekRTL8111": {
+   "sha256": "9c7e153bc7cae80ddc9c39345ff498fa5a475e4002ae48c3c0acbd91e09d0f79",
+   "sha256_without_uuid": "621ce4c12b9100a63725ef4eb8aa11ff244d60d41b44cbb29fe60d9ae2eab027",
+   "note": "what ran on the reference machine on 12 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+  },
+  "S5LanWake.kext/Contents/MacOS/S5LanWake": {
+   "sha256": "45f7a82f834a7efa23842b3b9fed25aee318573da3371a9d93dc0a8ddbe55dd8",
+   "sha256_without_uuid": "b02e936c3ce1bacf3be86363c95d573dd0858e92e10e75ce6e7f86239dab1be5"
   }
  }
 }
