@@ -792,7 +792,7 @@ KMOD
 stage_btleadv() {   # BTLEAdvFixup of ForbiddenItlwm: Bluetooth LE advertising, so AirDrop finds this Mac, on with -mtkawdl as AWDL is. A Lilu plugin
   # injected by OpenCore; the flags of the fork's tools/build_btleadv.py, with the Lilu and MacKernelSDK above. Its objects carry debug
   # information, whose paths and times the linker hashes into the UUID: relative paths and no times, so every build gives the same file
-  local W=$OBJ/btleadv/src O=$OBJ/btleadv/out NAME=BTLEAdvFixup VERSION=0.9.0 IDENT=org.forbiddenitlwm.BTLEAdvFixup K FLAGS EXE
+  local W=$OBJ/btleadv/src O=$OBJ/btleadv/out NAME=BTLEAdvFixup VERSION=0.9.14 IDENT=com.retropineaple.BTLEAdvFixup K FLAGS EXE
   export_tree "$SRC/ForbiddenItlwm" "$W" BTLEAdvFixup; K=$(mksdk)
   # the date goes into Lilu's kextVersion: this one gives the version of the binary that ran
   local SOURCE_DATE_EPOCH; SOURCE_DATE_EPOCH=$(epoch "${BTLEADV_DATE:?}"); export SOURCE_DATE_EPOCH

@@ -76,7 +76,7 @@
   "ForbiddenItlwm": {
    "url": "https://github.com/Thatisjigen/ForbiddenItlwm.git",
    "ref": "acer/current",
-   "tested_commit": "9ade27d2dee55edfcdf0b6c00603d30438040be8",
+   "tested_commit": "f775196fc1afb14e988d3798e5c285d8ee29f768",
    "license": "GPL-3.0"
   },
   "USBKeeper": {
@@ -95,7 +95,7 @@
    "url": "https://github.com/Thatisjigen/IntelHybridCores.git",
    "ref": "main",
    "license": "MIT",
-   "tested_commit": "1b9469189076b62ec408cfa73d0d53818979ba92"
+   "tested_commit": "28251a0b47f3edf652e50c9da31495fa07ed7ee8"
   },
   "S0ixStandby": {
    "url": "https://github.com/Thatisjigen/S0ixStandby.git",
@@ -295,8 +295,8 @@
   "IDISPHDA_DATE": "2026-11-05",
   "MTKBT_DATE": "2026-11-06",
   "LILU_DATE": "2026-03-20",
-  "INTELHYBRIDCORES_DATE": "2026-11-15",
-  "BTLEADV_DATE": "2026-11-14"
+  "INTELHYBRIDCORES_DATE": "2026-12-23",
+  "BTLEADV_DATE": "2026-12-23"
  },
  "installed_files": {
   "nullmoth_decoders": {
@@ -417,9 +417,9 @@
    "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "IntelHybridCores.kext/Contents/MacOS/IntelHybridCores": {
-   "sha256": "9ddb3d8ad3cb720c9570bd87a78a3c1f9e542df9bdfd9daddd4bb60e494c93af",
-   "note": "same code; what runs keeps the paths and times of its debug map, and with them another UUID and another signature: without the debug map, the signature and the UUID the two files are the same",
-   "reference_sha256": "789baa9276ed35da627039675a3a302cdd37112677e3f6e673d593515db225c8"
+   "sha256": "bf273fb95f6a2d7ba33d548c2779d6ff249f2b7d8560c48b7f2620a0192df01b",
+   "sha256_without_uuid": "857a5c0f99f77474ff66cfe86b62764e3ef239168d8d2057dc8ec58fb809516b",
+   "note": "v0.5.1 built from the pinned commit; ran on the reference machine on macOS 26.7.5 (25G450)"
   },
   "AppleALC.kext/Contents/MacOS/AppleALC": {
    "sha256": "b2860ae275fd537f7f95f5aab01add0d412c21fc270ea20be020a9bfe0cfc8b1"
@@ -438,9 +438,11 @@
    "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "BTLEAdvFixup.kext/Contents/MacOS/BTLEAdvFixup": {
-   "sha256": "eb84c3d8f6e808905fc242fe109b1a41c04e43c817fca04673d273298899fb78",
-   "sha256_without_uuid": "376de21d9c225a8618c1f285103295000fc328456449482b225214861a9ddc2c",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "d8ff96fdd0fb3dba64bcc34acedebc19ab96e1ff4eab2f85f6eae75a7d574566",
+   "sha256_without_uuid": "b18c9d89d78c365412e6a4ed3d412971a447d1160c9824fe2209a0a3f1d1abff",
+   "reference_sha256": "eff5e41d47bbd41518593a0a6d103d33d7d24983c29dc907ece36186edbb9be6",
+   "reference_sha256_without_uuid": "145a4cc8a9c4822b651669424f4c97ba8e7ad16b45ffdebe4d5968fb963cde25",
+   "note": "0.9.14 from the pinned commit; what ran on the reference machine on macOS 26.7.5 (25G450) was ad-hoc signed, while build.sh leaves it unsigned (reference_sha256)"
   },
   "USBDiskKeeper.kext/Contents/MacOS/USBDiskKeeper": {
    "sha256": "a4bc9997b22c062ab863e2f1f9b4677d88385f6f879930c3dae6b6b43789a839"

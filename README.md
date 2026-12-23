@@ -16,7 +16,7 @@ OpenCore EFI and post-install scripts for the Acer Nitro ANV15-52: macOS Tahoe w
 | Audio | Realtek ALC245 |
 | Wi-Fi, Bluetooth | MediaTek MT7920 |
 | Ethernet | Realtek Killer E2600 |
-| macOS | Tahoe 26.7.3 (25G342) |
+| macOS | Tahoe 26.7.5 (25G450) |
 | Bootloader | OpenCore 1.0.9, started from rEFInd |
 | SMBIOS | MacBookPro16,2 |
 
@@ -62,7 +62,7 @@ Full guide: [docs/INSTALL.md](docs/INSTALL.md).
    python3 efi/build_efi.py deploy --profile install --volume /Volumes/OPENCORE --go
    ```
 3. **rEFInd:** add [efi/refind-opencore.conf](efi/refind-opencore.conf) to `refind.conf`. There is no `BOOTx64.efi` here.
-4. **macOS:** install it from the entry **OpenCore install**, then update to 26.7.3 (25G342).
+4. **macOS:** install it from the entry **OpenCore install**, then update to 26.7.5 (25G450). Before running an incremental macOS OTA update once the final EFI is active, temporarily boot with `-btlfxoff -btleadvoff` in `boot-args` so `/usr/sbin/bluetoothd` stays unpatched in the kernel file cache during `MobileSoftwareUpdate`'s BOM verification, then remove those two flags afterwards.
 5. **Drivers and final EFI,** on the new macOS, with the charger connected. The first `build` also compiles LLVM and clang for NVK: about two hours and 10 GB of disk. Do not restart until `install` says it has finished.
    ```bash
    xcode-select --install
