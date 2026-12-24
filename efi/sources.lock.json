@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "date": "2026-12-12",
+ "date": "2026-12-24",
  "opencore": "1.0.9 RELEASE 78d5ff8",
  "tools": {
   "asset": "OpenCore-1.0.9",
@@ -52,10 +52,10 @@
    "note": "Dortania build of acidanthera/VirtualSMC"
   },
   "NVMeFix-1.1.4": {
-   "url": "https://github.com/dortania/build-repo/releases/download/NVMeFix-4862220/NVMeFix-1.1.4-RELEASE.zip",
-   "sha256": "8c0c9b83f6f36db59a963ab91205a5d26aa9b368736b3b885ee8fa9ad90f6e9e",
+   "url": "https://github.com/dortania/build-repo/releases/download/NVMeFix-de71dd7/NVMeFix-1.1.4-RELEASE.zip",
+   "sha256": "f9d04f2cf90211093baf9f0ed6c47adf9d92eb682d687084d2f1a948ad285e4c",
    "license": "see the upstream repository",
-   "note": "Dortania build of acidanthera/NVMeFix"
+   "note": "Dortania build of acidanthera/NVMeFix (de71dd7, 2026-12-05)"
   },
   "VoodooPS2-2.3.8": {
    "url": "https://github.com/dortania/build-repo/releases/download/VoodooPS2-7eab4a3/VoodooPS2Controller-2.3.8-RELEASE.zip",
@@ -81,11 +81,11 @@
    "license": "BSD-3-Clause",
    "note": "Dortania build of acidanthera/WhateverGreen"
   },
-  "BrcmPatchRAM-2.7.2": {
-   "url": "https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip",
-   "sha256": "e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21",
+  "BrcmPatchRAM-2.7.3": {
+   "url": "https://github.com/dortania/build-repo/releases/download/BrcmPatchRAM-eea2846/BrcmPatchRAM-2.7.3-RELEASE.zip",
+   "sha256": "6ab8eca1e347245164ff64c52cee906dc7f07347ed2080d3349bbb3ce3a67e7e",
    "license": "GPL-2.0",
-   "note": "acidanthera/BrcmPatchRAM; only BlueToolFixup is taken"
+   "note": "Dortania build of acidanthera/BrcmPatchRAM (eea2846, 2026-12-05); only BlueToolFixup is taken"
   },
   "VoodooI2C-2.9.1": {
    "url": "https://github.com/dortania/build-repo/releases/download/VoodooI2C-6be653a/release.zip",
@@ -105,11 +105,11 @@
    "license": "see the upstream repository",
    "note": "b00t0x/CpuTopologyRebuild"
   },
-  "SimpleHDA-1.0.0": {
-   "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.0/SimpleHDA-Tahoe-v1.0.0-RELEASE.zip",
-   "sha256": "89198256664078c91155d673ee7cebb08134dad1b71d5e34b0aa4ef0d4877f8f",
+  "SimpleHDA-1.0.3": {
+   "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.3/SimpleHDA-Tahoe-v1.0.3-RELEASE.zip",
+   "sha256": "b7876d9dc18da056d9dd9467fc4a2efc6bc8b64daeccf6a023770096c0a8dc3e",
    "license": "see the upstream repository",
-   "note": "laobamac/SimpleHDA"
+   "note": "laobamac/SimpleHDA v1.0.3"
   },
   "USBToolBox-1.2.0": {
    "url": "https://github.com/USBToolBox/kext/releases/download/1.2.0/USBToolBox-1.2.0-RELEASE.zip",
@@ -175,7 +175,7 @@
   "full": {
    "Lilu": {
     "compiled": true,
-    "tested_binary_sha16": "47aadc9fe2ccea2f"
+    "tested_binary_sha16": "7e2942a3b47ab8ed"
    },
    "NMLibVal": {
     "local": "efi/kexts/NMLibVal.kext",
@@ -188,10 +188,10 @@
     "tested_binary_sha16": "b2860ae275fd537f"
    },
    "SimpleHDA": {
-    "asset": "SimpleHDA-1.0.0",
-    "root": "SimpleHDA-Tahoe-v1.0.0-RELEASE/SimpleHDA.kext",
-    "plist_sha256": "b9916b1919a73858de2940c5bb8f39951e92e3c1fb64d84c8cac69dd36c10f92",
-    "binary_sha256": "f74c9dbddf43266c97c5f72cd76498bce1d6b5bd3731a947be62f1378b4c7954",
+    "asset": "SimpleHDA-1.0.3",
+    "root": "SimpleHDA-Tahoe-v1.0.3-RELEASE/SimpleHDA.kext",
+    "plist_sha256": "3fcae1f07d6f5da212e4e1bc70e2f7ebe1f1c13795e225211be21777945d8bb4",
+    "binary_sha256": "0e1a5fe95f66e93d6dd6f6ca71d776c35746522f5106cd2b317efa6f9ac4030c",
     "same_as_tested": true
    },
    "NMHDA": {
@@ -214,13 +214,13 @@
    },
    "IntelHybridCores": {
     "compiled": true,
-    "tested_binary_sha16": "9ddb3d8ad3cb720c"
+    "tested_binary_sha16": "bf273fb95f6a2d7b"
    },
    "NVMeFix": {
     "asset": "NVMeFix-1.1.4",
     "root": "NVMeFix.kext",
     "plist_sha256": "497be1345c277df6cd131715e39c12c834ad22237b94a82d50b2039e10549d67",
-    "binary_sha256": "d32c743220011f162ac104cdf73b1bce71cca77459a54553e461b89b9837a4d6",
+    "binary_sha256": "fd6e1047f257dd492ca9636abd36a08569cb5fe3c0b7111d39373fabcb529263",
     "same_as_tested": true
    },
    "RealtekRTL8111": {
@@ -271,7 +271,7 @@
    },
    "SMCNvidiaGPU": {
     "compiled": true,
-    "tested_binary_sha16": "8dfdfe047a630778"
+    "tested_binary_sha16": "203465f9b5f5fa71"
    },
    "USBToolBox": {
     "asset": "USBToolBox-1.2.0",
@@ -326,7 +326,7 @@
    },
    "WhateverXe": {
     "compiled": true,
-    "tested_binary_sha16": "17a5a5f6894766a9"
+    "tested_binary_sha16": "3bd4b0e6c580e215"
    },
    "XHCI-unsupported": {
     "local": "efi/kexts/XHCI-unsupported.kext",
@@ -368,10 +368,10 @@
     "same_as_tested": true
    },
    "BlueToolFixup": {
-    "asset": "BrcmPatchRAM-2.7.2",
+    "asset": "BrcmPatchRAM-2.7.3",
     "root": "BlueToolFixup.kext",
-    "plist_sha256": "a0fcdb909add9c5201f1b188f0a8a70ded80a29f29b9b8a74960cc2aff8ed85a",
-    "binary_sha256": "f3244382a43866138ff449b14f1e54fb069ad3e4b14cbc753858650efdbbce52",
+    "plist_sha256": "2a288565db22a8b46cfbf893a9bd2baa3ba8d32e184aa406f2ff52a487df2f85",
+    "binary_sha256": "1f59a3888be04dd8d5a4cc6d3c1148c5c1ffc90f84205f702a3c8bbb53f5700e",
     "same_as_tested": true
    },
    "HybridPM": {
@@ -393,7 +393,7 @@
    },
    "BTLEAdvFixup": {
     "compiled": true,
-    "tested_binary_sha16": "eb84c3d8f6e80890"
+    "tested_binary_sha16": "d8ff96fdd0fb3dba"
    },
    "AirportMtkWlan": {
     "compiled": true,
@@ -409,7 +409,7 @@
    },
    "S0ixStandby": {
     "compiled": true,
-    "tested_binary_sha16": "15b10db7067fbe3b"
+    "tested_binary_sha16": "42e75878b3aa5bae"
    },
    "S5LanWake": {
     "compiled": true,
@@ -449,7 +449,7 @@
     "asset": "NVMeFix-1.1.4",
     "root": "NVMeFix.kext",
     "plist_sha256": "497be1345c277df6cd131715e39c12c834ad22237b94a82d50b2039e10549d67",
-    "binary_sha256": "d32c743220011f162ac104cdf73b1bce71cca77459a54553e461b89b9837a4d6",
+    "binary_sha256": "fd6e1047f257dd492ca9636abd36a08569cb5fe3c0b7111d39373fabcb529263",
     "same_as_tested": true
    },
    "RealtekRTL8111": {

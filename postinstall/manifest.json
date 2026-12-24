@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "date": "2026-12-12",
+ "date": "2026-12-24",
  "tested": {
-  "macos_version": "26.7.3",
+  "macos_version": "26.7.5",
   "macos_builds": [
-   "25G342"
+   "25G450"
   ],
   "pci_ids": {
    "8086": "A7A0",
@@ -17,19 +17,19 @@
    "url": "https://github.com/Thatisjigen/nvidia-macos-driver.git",
    "ref": "acer/current",
    "license": "PolyForm Noncommercial 1.0.0; translator LGPL-3.0",
-   "tested_commit": "2c3cbc7d898faab2480739f9a52523a566ed8053"
+   "tested_commit": "6e05a9ecf14ec6042aac9d4f03f164041e2bc941"
   },
   "WhateverXe": {
    "url": "https://github.com/Thatisjigen/WhateverXe.git",
    "ref": "acer/current",
    "license": "BSD-3-Clause",
-   "tested_commit": "14e0e08f989dd18ff8f0f4b4fa3275384ea40dc9"
+   "tested_commit": "c42a87f945d7f5c39606976a9063e7d070cd6514"
   },
   "nvenc": {
    "url": "https://github.com/Thatisjigen/nvenc.git",
    "ref": "acer/current",
    "license": "MIT",
-   "tested_commit": "5c6013a1824eaf5cb385d5f0a5fb2aa60aa7a90c"
+   "tested_commit": "c7133834dbcbef09b32aec03722fdf802d6b7223"
   },
   "NitroSense-macOS": {
    "url": "https://github.com/Thatisjigen/NitroSense-macOS.git",
@@ -41,7 +41,7 @@
    "url": "https://github.com/Thatisjigen/SMCNvidiaGPU.git",
    "ref": "acer/current",
    "license": "MIT",
-   "tested_commit": "ea29a7b59eae722849141ca9ec93bf5c175be06c"
+   "tested_commit": "07a0203a485f3bdfe68f86cf8a5e72facc3991e1"
   },
   "LatSOF-Audio": {
    "url": "https://github.com/Thatisjigen/LatSOF-Audio.git",
@@ -89,7 +89,7 @@
    "url": "https://github.com/Thatisjigen/Lilu.git",
    "ref": "acer/current",
    "license": "BSD-3-Clause",
-   "tested_commit": "c2fe188c06d0817ec0b1ccb661f8500692b37f91"
+   "tested_commit": "239f39c5f30dddded2ffa96b89fea040274157bc"
   },
   "IntelHybridCores": {
    "url": "https://github.com/Thatisjigen/IntelHybridCores.git",
@@ -101,7 +101,7 @@
    "url": "https://github.com/Thatisjigen/S0ixStandby.git",
    "ref": "acer/current",
    "license": "BSD-3-Clause",
-   "tested_commit": "0b0f609b5a9d0a961bd323748e289c9507f3d22d"
+   "tested_commit": "d42404c64baaa66458e4aded17474c2f5f3a08a9"
   },
   "RTL8111_driver_for_OS_X": {
    "url": "https://github.com/Thatisjigen/RTL8111_driver_for_OS_X.git",
@@ -289,12 +289,12 @@
   "MKSDK_COMMIT": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
   "OGKM_COMMIT": "e6a2e01579fbbd1ca2ed43fef2ee2589e9bd8bd9",
   "NVKMS_DATE": "Tue Nov 10 13:47:05 CET 2026",
-  "NVENC_VERSION": "v0.9.5-g5c6013a",
+  "NVENC_VERSION": "v0.9.5-gc713383",
   "NMHDA_DATE": "2026-11-01",
-  "WHATEVERXE_DATE": "2026-11-17",
+  "WHATEVERXE_DATE": "2026-12-24",
   "IDISPHDA_DATE": "2026-11-05",
   "MTKBT_DATE": "2026-11-06",
-  "LILU_DATE": "2026-03-20",
+  "LILU_DATE": "2026-12-05",
   "INTELHYBRIDCORES_DATE": "2026-12-23",
   "BTLEADV_DATE": "2026-12-23"
  },
@@ -333,24 +333,24 @@
  ],
  "tested_binaries": {
   "NVRM.kext/Contents/MacOS/NVRM": {
-   "sha256": "47940145c87cacb00694c8ca60b52922451b031c3347437976a1dba1ab631817",
-   "sha256_without_uuid": "c28ba7049d3691a038d6d9679539a71e82634ea7b222a1616c39212892ec4132",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "0409f3f4604fc8fcc1f7404912fbb85cb9ad22f3296325cb35e11cc91e450e28",
+   "sha256_without_uuid": "efe6fbef6d5bfb8b92bfecb86a20a2a2fe2554e173809f86bcf905c4d578ef91",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "NVRMFB.kext/Contents/MacOS/NVRMFB": {
-   "sha256": "24212d2a9f57567f708cb05bdec6f0a2f774f084925293b2318fa261af741c99",
-   "sha256_without_uuid": "864454850ccc787664b32676431726894fde3f3595db6fbd52c2072f46e79668",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "0aaf06620f810d0d9f19c9892401ce8da51aac846f0a8dee53e6c6c42f87fed3",
+   "sha256_without_uuid": "f4b096f1c598ea9270268a8b85c38954a52bf5c286cffbaa380ba32cdd0e59f6",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "NVAccel.kext/Contents/MacOS/NVAccel": {
-   "sha256": "9f80bc350404a91af91d8fc157946ab54a5b5faf7f5b6584efefe598b7f9579b",
-   "sha256_without_uuid": "746544c30fa40d8195b19a9050ccd66daae74a65ffb24697960bb88df5373dd1",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "84cf3e2c547c06594210898b078a76e32cd1ebee708cd31029908fac1fd44260",
+   "sha256_without_uuid": "c4eaefa045a239a5e6f4669b5c559df22cd66e2a8092a6265a12fff2535e9ab0",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "NVRMAGDC.kext/Contents/MacOS/NVRMAGDC": {
-   "sha256": "7133106805d847b3c77f0829ef8861bbded5ada41023cacdfa0104f977d756fb",
-   "sha256_without_uuid": "27ebf27f69436bee3fdf4532babce44264d5c86774b11c485480fa68bc5c3b3c",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "88d568652a9e0ac42f80539559bc3a07b76353150ac5d06495306a4c2b1b8f92",
+   "sha256_without_uuid": "1583f2367ed4567e808767bd12cde91a55c6d442c692661492d6df11ce0b65ff",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "NMHDA.kext/Contents/MacOS/NMHDA": {
    "sha256": "9daea091cdc5ba8f84bce3808cd62f38caae8fe7e4e92c1d9c9383b93a760b29",
@@ -358,19 +358,19 @@
    "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "bundle/NVMTLDriver": {
-   "sha256": "f34992475fc8eabd965337d22de48ef46f0d8e179aef5928d2c2a6451f654f0f",
-   "sha256_without_uuid": "3ec443071199392cac6ba97714c8fe8996a6298002c1f7b74ccf4bddbf7a4099",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "6753a482f8868eed65a793151c937252f7ea82a1b58b3559f83b19f7f1888938",
+   "sha256_without_uuid": "3b90ad9cfd9d5f679c5f2a66b5e3477503bb790e8cc8ef92e5f4f41fdf86ea14",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "bundle/libnvmtl_translate.dylib": {
-   "sha256": "dd3bd58c2f02b16adcdd4a6c4e6568adf56ad20e09f0539d387859baf3791f0b",
-   "sha256_without_uuid": "0a80c5b90a108ac149ab2cdade476ac65760eb739c2d3039177fa95c4bdfa55a",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "419786b018e9f14543b18da3088d8b38651f0bea245f6047afb95781a9cd830c",
+   "sha256_without_uuid": "6b68c8e0146891776b240b468c720228584210118c75a3e6b7c1aeab5cac9afe",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "bundle/libnvencvt.dylib": {
-   "sha256": "b74c0bc6fc1fd6130f98e632228f8a9442bf8dc066574961fba99a315d6b4273",
-   "note": "same code; what runs was built by a script of its own, with another version string and another internal name, before one log line lost a code of the work log: built that way, with that line, it is the same file",
-   "reference_sha256": "ebabf84bda1dd20a4630727e77aa488cd948d49bc06736f8a62127c1d02ad4f0"
+   "sha256": "fc9483454d911825262665a51d441287041386c1fd8703c7d1a815e8c29b9e3b",
+   "sha256_without_uuid": "325aec5b62a9fa4dfdd10222e2f39989cf5e614c602fdafa4c8c00c26c608d0d",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "LatSOFAudio.kext/Contents/MacOS/LatSOFAudio": {
    "sha256": "afeba8ac01d5207c926629fccc2747fd8e1588b68830cc4d0b3159a4d6b084d2"
@@ -396,20 +396,19 @@
    "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "SMCNvidiaGPU.kext/Contents/MacOS/SMCNvidiaGPU": {
-   "sha256": "8dfdfe047a630778d55a73e1ed34f0508f4049687418d363645731029920aac7",
-   "sha256_without_uuid": "585e72a87dfd5491101561241ed43009db598764b26880b90aaf0561fd5d7a6b",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "203465f9b5f5fa71b96c1818bdd097c358cb5ca510b76331c23652248ede4442",
+   "sha256_without_uuid": "a5d9fe20165a20d8fb9d5bb9362799682fc60f2351487d062915f94b2de707e6",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "Lilu.kext/Contents/MacOS/Lilu": {
-   "sha256": "47aadc9fe2ccea2f9d5ddc17ee994d317b852356278a744dfe1291b2ef66493e",
-   "sha256_without_uuid": "d4a28eb1ec160f0686afff44576d0132db62b267422a5b1818b29d3f30e30b99",
-   "note": "same code; the tested one has the paths of the folder it was built in hashed into its UUID. This recipe leaves no path in it, so the same tools give the reference file in any folder",
-   "reference_sha256": "81d4637c0574ee9860004513ca960c5b506ba03a8c2561d816405bb444023634"
+   "sha256": "7e2942a3b47ab8ed0edbeac3849cd60e0c15ce6d76a956043bb2dcbaf68fddc1",
+   "sha256_without_uuid": "7b6215bd44675414abe6a8175fc03f0696f3b08fee239a2a8e99515a19e1c55f",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "WhateverXe.kext/Contents/MacOS/WhateverXe": {
-   "sha256": "17a5a5f6894766a9ad04452158afac371cfdc97b9d2e73899ee197b82495cc11",
-   "sha256_without_uuid": "c531ac69d04e36d4e4b067eefb045d68d3eff7f3e9d15e620e23680d89cbf02b",
-   "note": "what ran on the reference machine on 12 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "3bd4b0e6c580e21557f0e5cfb2860dd3150807cba095f822bda4b05492e11557",
+   "sha256_without_uuid": "54f22e98dfa2773ec9daa104dd6e4b0e61c5df4c6c4e63c40c93018119d3c0a6",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "HybridPM.kext/Contents/MacOS/HybridPM": {
    "sha256": "497d7923b88440a76d4ac7a778f902c63b42bf1db94d905422ba85c13f964473",
@@ -448,9 +447,9 @@
    "sha256": "a4bc9997b22c062ab863e2f1f9b4677d88385f6f879930c3dae6b6b43789a839"
   },
   "nvmtl/libvulkan_nouveau.dylib": {
-   "sha256": "03c6f383921629fb3a776d17b5a6c63ceef8a85f2694b657eb816d77ebd4ab4f",
-   "sha256_without_uuid": "c6b971b51ead5e99cd9aaffa593ba65b8d04fbdc51566d9272c004c5d5af7fba",
-   "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
+   "sha256": "6bd9975f8a4b49918e0ff0bf51e45adbf5927aa9a9dcd9376e72be962eb209df",
+   "sha256_without_uuid": "3f054ddca271a87ee2d0e30ce8f266269505971bb6d9996df59771de47a1bb80",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "dlss-pkg/dlss_fetch.sh": {
    "sha256": "01954a12152a643c3febef250a5d630bbeaac139e38cd490d2d1e30f87db34e0"
@@ -470,8 +469,9 @@
    "note": "what ran on the reference machine on 2 Dec 2026, built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "S0ixStandby.kext/Contents/MacOS/S0ixStandby": {
-   "sha256": "15b10db7067fbe3b784cb166fdd4691cb280e3b45b8e49a2cf02a3c15951dafc",
-   "sha256_without_uuid": "d70a54233bf3cb5180a6237e449828b586c935645f54a10b3feb4d404863817a"
+   "sha256": "42e75878b3aa5bae15a753b0a530e5206dd362423e232fb60b0ec830df8b581d",
+   "sha256_without_uuid": "a14a0b06414efa4daffc11a51d2c2415127ab4e93eb6ec989f607b54166c83b1",
+   "note": "what ran on the reference machine on 24 Dec 2026 (macOS 26.7.5 25G450), built from our working branch of this fork; a build of the pinned commit differs at least in the UUID"
   },
   "RealtekRTL8111.kext/Contents/MacOS/RealtekRTL8111": {
    "sha256": "9c7e153bc7cae80ddc9c39345ff498fa5a475e4002ae48c3c0acbd91e09d0f79",

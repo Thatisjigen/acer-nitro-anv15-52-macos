@@ -60,16 +60,16 @@ The EDID in `DeviceProperties` (`AAPL00,override-no-connect`) is the one of the 
 
 | Group | Kexts |
 | --- | --- |
-| Base | Lilu (1.7.2, compiled from the fork: see below), RestrictEvents, IntelHybridCores (the scheduler and `hw.perflevel` know P-cores from E-cores; `hcmode=4`), HybridPM (on unless `-nohpm`; the cores choose their own clock unless `hpmauto=0`; EPP 64, `hpmepp=N` for another), NVMeFix, NMLibVal (with AMFI on, the GPU drivers in `/Library/GPUBundles` load: see the [README](../README.md#amfi)) |
-| Graphics | WhateverXe (in place of WhateverGreen), BrightnessKeys |
-| Audio | AppleALC, SimpleHDA, NMHDA (HDMI audio of the RTX; volume and mute of the displays with `nmhdavol=1`), IDispHDA (the Iris Xe over USB-C) |
-| SMC | VirtualSMC, SMCBatteryManager, SMCNvidiaGPU |
+| Base | Lilu (1.7.3, compiled from the fork: see below), RestrictEvents, IntelHybridCores (the scheduler and `hw.perflevel` know P-cores from E-cores; `hcmode=4`), HybridPM (on unless `-nohpm`; the cores choose their own clock unless `hpmauto=0`; EPP 64, `hpmepp=N` for another), NVMeFix (1.1.4 `de71dd7`), NMLibVal (with AMFI on, the GPU drivers in `/Library/GPUBundles` load: see the [README](../README.md#amfi)) |
+| Graphics | WhateverXe (0.9.0, in place of WhateverGreen), BrightnessKeys |
+| Audio | AppleALC, SimpleHDA (1.0.3), NMHDA (HDMI audio of the RTX; volume and mute of the displays with `nmhdavol=1`), IDispHDA (the Iris Xe over USB-C) |
+| SMC | VirtualSMC, SMCBatteryManager, SMCNvidiaGPU (2.6) |
 | Input | VoodooI2C with its plugins, VoodooI2CHID, VoodooPS2Controller with its keyboard plugin |
 | USB | USBToolBox, UTBMap-ANV, XHCI-unsupported, USBDiskKeeper (the USB stick OpenCore starts from stays attached when its port drops it at wake) |
 | Network | RealtekRTL8111 (fork branch `acer/current`: S5 Magic Packet Wake on LAN, clean PME_Status, D0/PLL/PHY restore after `disable()`, warm-reboot `wolCapable`), S5LanWake (in-repo Lilu plugin: re-enables GPE `0x42` and clears `PCIEXP_WAKE_DIS` on S5 power-off; `-s5woloff` turns it off), AirportMtkWlan, SimpleMtkBtFw, SimpleMtkBtPatcher, BTLEAdvFixup, BlueToolFixup: the original MediaTek MT7920. AirportMtkWlan and BTLEAdvFixup give it AirDrop on by default. SimpleMtkBtFw gets one more USB match, `13D3:3622`, the Bluetooth of this laptop. SimpleMtkBtPatcher is compiled from the fork: it touches only the transfers of the MediaTek controller, and prepares USB buffers read only, without the backtraces the release logs for every USB transfer |
-| Laptop | NitroEC, S0ixStandby (labrouss's 0.6.7, fork branch `acer/current`: Deep Idle `_DSM` calls, HPET comparator fix, and Alder/Raptor Lake defaults for `s0ixfn=0x198`, Wi-Fi D3, HDA clock/power gating and leaving the iGPU untouched) |
+| Laptop | NitroEC, S0ixStandby (labrouss's 0.10.23, fork branch `acer/current`: Deep Idle `_DSM` calls, HPET comparator fix, and Alder/Raptor Lake defaults for `s0ixfn=0x198`, Wi-Fi D3, HDA clock/power gating and leaving the iGPU untouched) |
 
-**Lilu comes from the fork,** which is acidanthera's 1.7.2 with one commit: 16 KiB for the plugins' trampolines instead of 4. The kexts of this EFI took 4077 of the 4096 bytes, and a route that finds no room fails while Lilu still reports success: with the 60 bytes of IntelHybridCores, IDispHDA lost its last three routes and the DisplayPort audio of the Iris Xe was gone. With 16 KiB the kexts here take 4176 bytes and every route is there. `build` compiles it and puts it in the bundle of acidanthera's release; it is the same file as on the test machine.
+**Lilu comes from the fork,** which is acidanthera's 1.7.3 with one commit: 16 KiB for the plugins' trampolines instead of 4. The kexts of this EFI took 4077 of the 4096 bytes, and a route that finds no room fails while Lilu still reports success: with the 60 bytes of IntelHybridCores, IDispHDA lost its last three routes and the DisplayPort audio of the Iris Xe was gone. With 16 KiB the kexts here take 4176 bytes and every route is there. `build` compiles it and puts it in the bundle of acidanthera's release; it is the same file as on the test machine.
 
 **IntelHybridCores (0.5.1), by rodgod-rr, takes the place of CpuTopologyRebuild,** which stays in the EFI, disabled: the two do not go together. It resolves kernel offsets from instruction signatures, includes the early-boot route race fix and mode 4 starvation guard, and runs on 26.7.5 (25G450) with `hcmode=4`. `sysctl debug.hc_selftest debug.hc_mode` reports its status.
 

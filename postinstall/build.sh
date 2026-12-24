@@ -195,7 +195,7 @@ NVK_LLVM=22.1.8; NVK_MESA=90a959ebba9dbb36f2ea5176091c15d6ebdd0af0      # mesa-2
 NVK_GLSLANG=385445a87d21d7a5c7bee2f7bef8a87850f6bf28                    # main: its SPIR-V names buffer references bref-<type>, as the package's
 NVK_HDR_TOOLS=496543121ce6419f23d6fa5d7194ba66c36212d2                  # the SPIRV-Headers SPIRV-Tools v2026.4 names
 NVK_HDR_TRANS=575b6512579ebde466ed3dfc04e413439d14d95d                  # and the ones SPIRV-LLVM-Translator v22.1.7 names
-NVK_CHAIN="nvk-macos @FIXES nvk-620-kernel nvk-event-lazy nvk-recycle nvk-slab nvk-slabdef nvk-hubfix nvk-perf-boost-burst nvk-rated-tdp nvk-gps-maxpower nvk-metal-wsi nvk-card-select hwrt/ttu-nak hwrt/ttu-rq curves/curves hwrt/wide nvk-warnings nvk-unbound-stage nvk-diag-nofollow nvk-stream-uncached"
+NVK_CHAIN="nvk-macos @FIXES nvk-620-kernel nvk-event-lazy nvk-recycle nvk-slab nvk-slabdef nvk-hubfix nvk-perf-boost-burst nvk-rated-tdp nvk-gps-maxpower nvk-metal-wsi nvk-card-select hwrt/ttu-nak hwrt/ttu-rq curves/curves hwrt/wide nvk-warnings nvk-unbound-stage nvk-diag-nofollow nvk-predload-width nvk-stream-uncached nvk-nak-late-split nvk-boost-apps"
 
 nvk_unpack() {   # <archive in dl> <folder under $NV/src>: unpacked once
   local to=$NV/src/$2
@@ -298,7 +298,7 @@ stage_nvk() { (   # in a subshell: the toolchain of NVK stays out of the stages 
   export_tree "$NM" "$O/series" nvk build/build_nvk.sh build/gen_nvk_rust_crates.py licenses/nvk-rust-crates.txt
   P=$O/series/nvk
   [ "$(cat "$P/MESA_BASE")" = "${NVK_MESA:0:8}" ] || die "nvk/MESA_BASE is not ${NVK_MESA:0:8}"
-  grep -q 'nvk-diag-nofollow nvk-stream-uncached" ;;' "$O/series/build/build_nvk.sh" || die "build_nvk.sh has another 3.0 chain: this stage follows the one it knew"
+  grep -q 'nvk-predload-width nvk-stream-uncached nvk-nak-late-split nvk-boost-apps" ;;' "$O/series/build/build_nvk.sh" || die "build_nvk.sh has another chain: this stage follows the one it knew"
   # Mesa as git archive gives it: no .git, so no git sha in the binary
   S=$O/mesa; mkdir -p "$S"; tar -xzf "$WORK/dl/mesa-$NVK_MESA.tar.gz" -C "$S" --strip-components 1
   [ "$(cat "$S/VERSION")" = 26.3.0-rc3 ] && [ ! -e "$S/.git" ] || die "not the Mesa tree of nvk/MESA_BASE"
@@ -453,7 +453,7 @@ stage_smcnvidiagpu() {   # has to match the NVRM above: it is given that binary,
   say "SMCNvidiaGPU $(sha "$OUT/SMCNvidiaGPU.kext/Contents/MacOS/SMCNvidiaGPU")"
 }
 
-stage_lilu() {   # Lilu 1.7.2 RELEASE from the fork: acidanthera's tag and one commit, which gives the trampolines 16 KiB instead of 4. Every function a
+stage_lilu() {   # Lilu 1.7.3 RELEASE from the fork: acidanthera's tag and one commit, which gives the trampolines 16 KiB instead of 4. Every function a
   # plugin routes with a wrapper takes its trampoline from one pool that all plugins share; with WhateverXe, IDispHDA and IntelHybridCores
   # together the 4096 bytes run out, and the plugin that asks last keeps its functions unrouted with no error.
   # The recipe is the Lilu target of Lilu.xcodeproj, Release configuration, written for clang and ld: the 39 sources in the order of its
@@ -475,7 +475,7 @@ stage_lilu() {   # Lilu 1.7.2 RELEASE from the fork: acidanthera's tag and one c
     Lilu/Sources/kern_file.cpp umm_malloc/umm_malloc.c capstone/SStream.c lzvn/lzvn.c capstone/arch/X86/X86Mapping.c
     Lilu/Sources/kern_iokit.cpp Lilu/Sources/kern_crypto.cpp capstone/utils.c sha256/sha256.c)
   defs=(-DCAPSTONE_HAS_X86=1 -DCAPSTONE_HAS_OSXKERNEL=1 -DCAPSTONE_DIET=1 -DCAPSTONE_X86_REDUCE=1 -DCAPSTONE_STATIC=1 -DUMM_BEST_FIT=1
-    -DUMM_MALLOC_CFG_HEAP_SIZE=0x10000 -DMODULE_VERSION=1.7.2 -DPRODUCT_NAME=Lilu -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT)
+    -DUMM_MALLOC_CFG_HEAP_SIZE=0x10000 -DMODULE_VERSION=1.7.3 -DPRODUCT_NAME=Lilu -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT)
   # Xcode's header maps find "kern_efi.hpp", "sha256.h" and <umm_malloc.h> outside the search folders: here the first three entries do
   incs=(-iquote "$S/Lilu/Headers" -iquote "$S/sha256" -I"$S/umm_malloc" -I"$S/capstone/include" -I"$S/lzvn" -I"$S/Lilu" -I"$K/Headers")
   other=(-mmmx -msse -msse2 -msse3 -mfpmath=sse -mssse3 -ftree-vectorize -fno-non-call-exceptions -fno-builtin -fno-asynchronous-unwind-tables
@@ -501,7 +501,7 @@ extern kern_return_t _stop(kmod_info_t *ki, void *data);
 __private_extern__ kern_return_t Lilu_kern_start(kmod_info_t *ki, void *data);
 __private_extern__ kern_return_t Lilu_kern_stop(kmod_info_t *ki, void *data);
 
-__attribute__((visibility("default"))) KMOD_EXPLICIT_DECL(as.vit9696.Lilu, "1.7.2", _start, _stop)
+__attribute__((visibility("default"))) KMOD_EXPLICIT_DECL(as.vit9696.Lilu, "1.7.3", _start, _stop)
 __private_extern__ kmod_start_func_t *_realmain = Lilu_kern_start;
 __private_extern__ kmod_stop_func_t *_antimain = Lilu_kern_stop;
 __private_extern__ int _kext_apple_cc = __APPLE_CC__ ;
@@ -528,7 +528,7 @@ EOC
 import plistlib, sys
 s = open(sys.argv[1], encoding='utf-8').read()
 for k, v in {'$(EXECUTABLE_NAME)': 'Lilu', '$(PRODUCT_BUNDLE_IDENTIFIER)': 'as.vit9696.Lilu', '$(PRODUCT_NAME:rfc1034identifier)': 'Lilu',
-             '$(PRODUCT_NAME)': 'Lilu', '$(MODULE_VERSION)': '1.7.2'}.items():
+             '$(PRODUCT_NAME)': 'Lilu', '$(MODULE_VERSION)': '1.7.3'}.items():
     s = s.replace(k, v)
 assert '$(' not in s, 'a build variable is left in Info.plist'
 info = plistlib.loads(s.encode('utf-8'))
@@ -850,7 +850,7 @@ stage_s0ixstandby() {   # S0ixStandby of labrouss (BSD-3-Clause): Deep Idle stan
   : > "$LOGS/s0ixstandby.log"
   (
     cd "$O"
-    for c in S0ixStandby S0ixGPU S0ixPci; do
+    for c in S0ixStandby S0ixGPU S0ixPci S0ixEcFilter S0ixLpss S0ixTpm S0ixSata S0ixPme; do
       [ -f "$W/S0ixStandby/$c.cpp" ] || continue
       "$CXX" "${COMMON[@]}" -std=gnu++17 -fapple-kext -fno-rtti -fno-exceptions -c "$W/S0ixStandby/$c.cpp" -o "$c.o" >> "$LOGS/s0ixstandby.log" 2>&1 \
         || { tail -20 "$LOGS/s0ixstandby.log"; die "S0ixStandby: $c.cpp"; }

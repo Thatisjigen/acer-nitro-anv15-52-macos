@@ -36,14 +36,14 @@ OpenCore EFI and post-install scripts for the Acer Nitro ANV15-52: macOS Tahoe w
 | Sleep and wake | ✅ | In S0 (Deep Idle), with S0ixStandby and `SSDT-PWRB-HIDL`: lid open or power button gives a full wake; macOS wakes briefly once an hour for maintenance. Power button while awake has no effect (the EC sends `_QE0` only in standby) |
 | Video decoding on the RTX | ✅ | H.264, HEVC and VP9 wherever macOS's decoders are asked, AV1 in Chrome ([Video on the RTX](#video-on-the-rtx)) |
 | Video decoding on the Iris Xe | ⚠️ | HEVC yes, H.264 no: H.264 decodes on the RTX |
-| Video encoding on the RTX | ✅ | H.264 and HEVC |
+| Video encoding on the RTX | ✅ | H.264, HEVC and AV1 (`NVMTL_NVENCVT=1`) |
 | Metal Performance Shaders on the Iris Xe | ✅ | Vision's image classification works, with the same results at every run |
 | DLSS 4 | ❔ | Installed; not tried in a game yet ([DLSS 4](#dlss-4)) |
 | Protected video | ✅ | Chrome, Netflix included, and Firefox. Not in Safari |
 | CPU turbo, P-cores and E-cores | ✅ | One core at about 5.0 GHz, 5.1 at its peak, with HybridPM; background work on the E-cores with IntelHybridCores |
 | Audio | ✅ | Speakers, headphones, internal microphone; HDMI and USB-C audio with volume and mute |
 | Keyboard, Fn keys, trackpad, webcam, USB | ✅ | |
-| Battery, charge limit, fans, sensors | ✅ | NitroSense app, the RTX's sensors included |
+| Battery, charge limit, fans, sensors | ✅ | NitroSense app, the RTX's sensors (`SMCNvidiaGPU 2.6`) and `nvidia-smi` CLI included |
 | Ethernet | ✅ | Realtek Killer E2600 with S5 Wake on LAN via Magic Packet (`RTL8111_driver_for_OS_X` fork, `SSDT-FIXSHUTDOWN-WOL-ANV`, and `S5LanWake`), including after warm reboots |
 | Wi-Fi and Bluetooth, MediaTek MT7920 | ✅ | Wi-Fi 6. An Intel card works too, tried with an AC 8265: swap the kexts, see [efi/README.md](efi/README.md#kexts) |
 | AirDrop | ✅ | With a Pixel through Quick Share: about 10 MB/s to the phone, 13 MB/s from it. Not tried with an iPhone |
